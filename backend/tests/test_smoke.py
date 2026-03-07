@@ -1,8 +1,13 @@
 import os
+from pathlib import Path
+from tempfile import mkdtemp
 
 from fastapi.testclient import TestClient
 
 os.environ.setdefault("LLM_MODE", "mock")
+_TEST_TMPDIR = Path(mkdtemp())
+os.environ.setdefault("CHROMA_DIR", str(_TEST_TMPDIR / ".chroma"))
+os.environ.setdefault("INDEX_META_DIR", str(_TEST_TMPDIR / ".index_meta"))
 
 from app.main import app  # noqa: E402
 
@@ -23,4 +28,3 @@ def test_chat_returns_structured_response() -> None:
     body = response.json()
     assert isinstance(body["answer"], str)
     assert isinstance(body["sources"], list)
-

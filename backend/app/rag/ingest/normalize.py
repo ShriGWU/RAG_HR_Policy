@@ -22,7 +22,7 @@ def normalize_html_sections(fetched: FetchedSource, sections: list[HtmlSection])
             text=section.text,
             metadata={
                 "company": fetched.source.company,
-                "source_url": fetched.source.url,
+                "source_url": fetched.resolved_url,
                 "doc_type": "html",
                 "section_title": section.section_title,
                 "heading_level": section.heading_level,
@@ -55,4 +55,3 @@ def normalize_pdf_pages(fetched: FetchedSource, pages: list[PdfPageText]) -> lis
 
 def to_llama_documents(records: list[NormalizedRecord]) -> list[Document]:
     return [Document(text=rec.text, metadata=rec.metadata) for rec in records]
-

@@ -1,10 +1,10 @@
 sources:
-  - company: "GitLab"
+  - company: "Netflix"
     type: "html"
-    url: "https://handbook.gitlab.com/handbook/"
+    url: "https://jobs.netflix.com/culture"
     notes: "Public handbook site (HTML)"
-  - company: "Basecamp"
+  - company: "Valve"
     type: "pdf"
-    url: "https://basecamp.com/handbook/Basecamp_Employee_Handbook.pdf"
-    notes: "Public employee handbook PDF (verify URL if Basecamp changes path)"
+    url: "https://media.steampowered.com/apps/valve/Valve_Handbook_LowRes.pdf"
+    notes: "Public employee handbook PDF (verify URL if Valve changes path)"
 

@@ -27,6 +27,10 @@ class Settings(BaseSettings):
     chunk_size_chars: int = 1200
     chunk_overlap_chars: int = 150
     request_timeout_seconds: int = 30
+    html_crawl_max_pages: int = 40
+    html_crawl_render_mode: Literal["auto", "never", "always"] = "auto"
+    html_render_timeout_seconds: int = 20
+    html_use_sitemaps: bool = True
 
     chroma_dir: str = "app/.chroma"
     chroma_collection: str = "hr_policy_chunks"
@@ -67,4 +71,3 @@ class Settings(BaseSettings):
 @lru_cache(maxsize=1)
 def get_settings() -> Settings:
     return Settings()
-
